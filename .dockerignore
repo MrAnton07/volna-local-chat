@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!chat.py
+!llm
+!api
+!ui
+!storage
+!.streamlit
+**/__pycache__
+**/*.pyc
