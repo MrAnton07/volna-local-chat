@@ -3,11 +3,24 @@
   font-family: "Segoe UI",sans-serif;
 }
 [data-testid="stHeader"] {background:transparent;height:0}
-[data-testid="stToolbar"],[data-testid="stDecoration"],#MainMenu,footer {display:none!important}
+[data-testid="stDecoration"],#MainMenu,footer {display:none!important}
+/* Streamlit mounts the history toggle inside its toolbar when the sidebar is closed. */
+[data-testid="stToolbar"] {visibility:hidden;pointer-events:none}
+[data-testid="stExpandSidebarButton"] {
+  visibility:visible;pointer-events:auto;position:fixed;top:1.35rem;left:1.25rem;
+  height:40px;width:auto;padding:0 12px 0 8px;gap:6px;border-radius:12px;
+  background:white;color:#5041cb;border:1px solid #dedfed;
+}
+[data-testid="stExpandSidebarButton"]::after {content:"История";font:600 14px "Segoe UI",sans-serif}
+[data-testid="stExpandSidebarButton"]:hover {background:#eeedfd;border-color:#afa8fa}
+[data-testid="stExpandSidebarButton"]:focus-visible {outline:2px solid #6355df;outline-offset:2px}
+@media(min-width:761px){
+  [data-testid="stApp"]:has([data-testid="stExpandSidebarButton"]) .st-key-top {padding-left:6.25rem}
+}
 [data-testid="stMainBlockContainer"] {max-width:none;padding:1.35rem 2.4rem 3rem}
 [data-testid="stSidebar"] {background:#f2f3fa;border-right:1px solid #e6e7f1}
 [data-testid="stSidebarHeader"] {height:0;padding:0}
-[data-testid="stSidebarCollapseButton"] {position:absolute;right:13px;top:24px;z-index:5}
+[data-testid="stSidebarCollapseButton"] {position:absolute;right:13px;top:24px;z-index:5;visibility:visible;opacity:1}
 [data-testid="stSidebarUserContent"] {padding:1.45rem .45rem 0}
 [data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {gap:6px}
 .brand,.mark,.assistant,.connection {display:flex;align-items:center}
@@ -55,7 +68,8 @@
 .assistant b {background:#6658de;color:white;border-radius:9px;width:28px;height:28px;text-align:center;font:700 23px/28px sans-serif}
 [data-testid="stBottomBlockContainer"] {max-width:850px;padding:1rem 1.5rem 1.6rem}
 @media(max-width:760px){
- [data-testid="stMainBlockContainer"] {padding:3rem 1rem 1rem}
+ [data-testid="stExpandSidebarButton"] {top:.5rem;left:1rem}
+ [data-testid="stMainBlockContainer"] {padding:3.5rem 1rem 1rem}
  .st-key-top {flex-wrap:nowrap!important;gap:2px}
  .st-key-prefs p {display:none}
  .st-key-top button {padding:8px}

@@ -21,6 +21,7 @@ services:
     restart: unless-stopped
 
   api:
+    image: ${VOLNA_IMAGE:-mranton455/volna-local-chat:2.0.1}
     build: .
     environment:
       LLM_BASE_URL: http://llm:11434/v1
@@ -42,7 +43,7 @@ services:
     restart: unless-stopped
 
   ui:
-    build: .
+    image: ${VOLNA_IMAGE:-mranton455/volna-local-chat:2.0.1}
     command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
     environment:
       API_URL: http://api:8000
