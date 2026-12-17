@@ -129,3 +129,44 @@ docker compose -f docker-compose.yml -f compose.gpu.yaml up -d --no-build --wait
 - Проверьте загрузку модели командой `docker compose logs --tail 50 llm`. Для остальных сервисов выполните `docker compose logs --tail 50 api ui`.
 - Если заняты порты 8000 или 8501, остановите ранее запущенный чат. Для локального запуска Windows выполните `.\stop.cmd` в его папке. Запускайте Compose из одной копии проекта.
 - Если Docker сообщает об отсутствии соединения с движком, запустите Docker Desktop или службу Docker в Linux.
+
+## Запуск без клонирования репозитория (Windows, PowerShell)
+
+На Windows x64 с запущенным Docker Desktop можно обойтись без Git. С GitHub понадобятся только два файла Compose и скрипт запуска Ollama. Код API и интерфейса уже есть в [образе на Docker Hub](https://hub.docker.com/r/mranton455/volna-local-chat).
+
+**1. Скачайте три файла.** Откройте PowerShell в папке, где хотите создать каталог проекта.
+
+```powershell
+mkdir volna-docker
+cd volna-docker
+mkdir docker
+$base = "https://raw.githubusercontent.com/MrAnton07/volna-local-chat/main"
+curl.exe -fL "$base/docker-compose.yml" -o docker-compose.yml
+curl.exe -fL "$base/compose.gpu.yaml" -o compose.gpu.yaml
+curl.exe -fL "$base/docker/serve.sh" -o docker/serve.sh
+```
+
+**2. Выберите версию образа.** По умолчанию Compose использует `2.0.1` и сам скачает её при отсутствии. Если нужна именно версия с тегом `latest`, выполните обе команды в том же окне PowerShell.
+
+```powershell
+$env:VOLNA_IMAGE = "mranton455/volna-local-chat:latest"
+docker pull $env:VOLNA_IMAGE
+```
+
+Теги `latest` и `2.0.1` могут указывать на разные образы. Переменная действует в текущем окне PowerShell. Если хотите использовать `latest` при следующем `up` в новом окне, снова задайте её.
+
+**3. Запустите один из двух вариантов** из папки `volna-docker`. Флаг `--no-build` нужен, поскольку в папке нет исходников и Dockerfile.
+
+**Вариант для NVIDIA с настроенным WSL 2**
+
+```powershell
+docker compose -f docker-compose.yml -f compose.gpu.yaml up -d --no-build --wait
+```
+
+**Вариант для процессора**
+
+```powershell
+docker compose up -d --no-build --wait
+```
+
+Дождитесь загрузки модели и откройте [чат](http://127.0.0.1:8501) или [Swagger UI](http://127.0.0.1:8000/docs). Если вы уже запускали проект из клона, используйте одну папку для управления контейнерами. Обе конфигурации используют одно имя проекта `volna` и общие тома.
